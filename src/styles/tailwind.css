@@ -1,0 +1,20 @@
+@import 'tailwindcss' source(none);
+@source '../**/*.{js,ts,jsx,tsx}';
+
+@import 'tw-animate-css';
+
+/* Remove blue outlines globally */
+* {
+  outline: none !important;
+}
+
+*:focus {
+  outline: none !important;
+}
+
+input:focus,
+textarea:focus,
+button:focus,
+select:focus {
+  outline: none !important;
+}
