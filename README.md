@@ -1,15 +1,16 @@
 # PletorAI - AI-Powered Workflow Automation (n8n Clone)
 
-PletorAI is a powerful, node-based workflow automation platform inspired by n8n, designed to streamline AI-driven content generation and complex logic orchestration. It leverages advanced AI models like Groq (Llama 3) and KEI AI for text and image generation, providing a seamless visual interface for building sophisticated automation pipelines.
+PletorAI is a powerful, node-based workflow automation platform inspired by n8n, designed to streamline AI-driven content generation and complex logic orchestration. It uses the Google Gemini API for text, image, and video generation, providing a seamless visual interface for building sophisticated automation pipelines.
 
 ![PletorAI Banner](https://via.placeholder.com/1200x400.png?text=PletorAI+Workflow+Automation)
 
 ## 🚀 Features
 
 - **Visual Workflow Builder**: Drag-and-drop interface powered by `@xyflow/react` for intuitive workflow design.
-- **AI Integration**:
-  - **Groq**: High-speed text generation using Llama 3.
-  - **KEI AI**: Advanced image generation capabilities.
+- **AI Integration** (Google Gemini API):
+  - **Text**: `gemini-2.5-flash` / `gemini-2.5-pro` for scripts and assistants
+  - **Images**: `gemini-3-pro-image` / `gemini-3.1-flash-image` (Nano Banana)
+  - **Video**: `veo-3.1-generate-preview` / `veo-3.1-fast-generate-preview` / `veo-3.1-lite-generate-preview`
 - **Node-Based Architecture**: Customizable nodes for triggers, actions, and logic.
 - **Real-time Execution**: Watch your workflows run and monitor status in real-time.
 - **Responsive Dashboard**: Modern UI built with Tailwind CSS 4.0 and Radix UI components.
@@ -43,13 +44,12 @@ Before you begin, ensure you have the following installed:
    ```
 
 3. **Environment Configuration**
-   Create a `.env` file in the root directory and add your API keys:
+   Create a `.env` file in the root directory and add your API key:
    ```env
-   GROQ_API_KEY=your_groq_api_key
-   KEI_AI_API_KEY=your_kei_ai_api_key
+   GEMINI_API_KEY=your_gemini_api_key
    PORT=3001
    ```
-   *(See `.env.example` for reference)*
+   Veo 3.1 video generation requires a **paid** Gemini API tier. Text and image models work on the free tier with usage limits.
 
 4. **Run the Application**
    ```bash

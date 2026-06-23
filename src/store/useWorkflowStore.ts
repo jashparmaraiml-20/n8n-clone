@@ -59,9 +59,9 @@ let nodeIdCounter = 0;
 
 const nodeDefaults: Record<string, Partial<WorkflowNodeData>> = {
     media: { label: 'Media', settings: {} },
-    text: { label: 'Text Generator', settings: { model: 'gpt-4', temperature: 0.7, maxTokens: 1024 } },
-    image_generator: { label: 'Image Generator', settings: { width: 512, height: 512, style: 'photorealistic', negativePrompt: '', model: 'Seedream 4 4K', ratio: '1:1', count: '1' } },
-    video_generator: { label: 'Video Generator', settings: { duration: 5, resolution: '720p', fps: 24 } },
+    text: { label: 'Text Generator', settings: { model: 'gemini-2.5-flash', temperature: 0.7, maxTokens: 1024 } },
+    image_generator: { label: 'Image Generator', settings: { width: 512, height: 512, style: 'photorealistic', negativePrompt: '', model: 'gemini-3-pro-image', ratio: '1:1', count: '1' } },
+    video_generator: { label: 'Video Generator', settings: { duration: 8, resolution: '720p', fps: 24, model: 'veo-3.1-generate-preview' } },
     assistant: { label: 'Assistant', settings: {} }
 };
 

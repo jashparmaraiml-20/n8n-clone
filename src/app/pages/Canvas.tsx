@@ -473,19 +473,20 @@ export function Canvas() {
                     <div className="px-3 py-2 border-b border-[#2a2a2a]">
                       <select
                         className="w-full bg-[#0a0a0a] text-xs text-gray-300 border border-[#2a2a2a] rounded px-2 py-1 focus:outline-none focus:border-purple-500"
-                        value={node.data.settings?.model || (node.data.nodeType === 'image_generator' ? 'nano-banana-pro' : 'veo3')}
+                        value={node.data.settings?.model || (node.data.nodeType === 'image_generator' ? 'gemini-3-pro-image' : 'veo-3.1-generate-preview')}
                         onChange={(e) => updateNodeData(node.id, { settings: { ...node.data.settings, model: e.target.value } })}
                         onMouseDown={(e) => e.stopPropagation()}
                       >
                         {node.data.nodeType === 'image_generator' ? (
                           <>
-                            <option value="nano-banana-pro">Nano Banana Pro</option>
-                            <option value="z-image">Z-Image (Fallback)</option>
+                            <option value="gemini-3-pro-image">Gemini 3 Pro Image</option>
+                            <option value="gemini-3.1-flash-image">Gemini 3.1 Flash Image</option>
                           </>
                         ) : (
                           <>
-                            <option value="veo3">Veo 3.1</option>
-                            <option value="kling-2.6-image-to-video">Kling 2.6 (Img2Vid)</option>
+                            <option value="veo-3.1-generate-preview">Veo 3.1</option>
+                            <option value="veo-3.1-fast-generate-preview">Veo 3.1 Fast</option>
+                            <option value="veo-3.1-lite-generate-preview">Veo 3.1 Lite</option>
                           </>
                         )}
                       </select>

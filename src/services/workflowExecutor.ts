@@ -64,7 +64,7 @@ function getNodeInputs(
 
 /**
  * Poll for task completion with exponential backoff.
- * Kei.ai docs recommend 30s intervals; generation takes 2-5 minutes.
+ * Gemini Veo operations can take 1-3 minutes; poll with backoff up to 30s.
  */
 async function pollTaskStatus(
     taskId: string,
@@ -192,7 +192,7 @@ Focus on: Camera movement, specific subject motion, atmosphere, and physics.`;
 
             const result = await generateText(
                 prompt,
-                { ...config, model: 'gpt-4', systemPrompt },
+                { ...config, model: config.model || 'gemini-2.5-flash', systemPrompt },
                 contextMemory
             );
 
